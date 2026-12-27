@@ -9,12 +9,15 @@ const escalaCurta = [
 ];
 
 /**
- * Transforma números muito grandes em versões mais legíveis por humanos, de acordo com a escala utilizada no Brasil:
- * `1234567` → `1,2 Milhão`
+ * Abrevia números de acordo com a escala usada no Brasil.
  *
- * @param {number} input Número a ser humanizado
- * @param {number} decimals Número de casas decimais
- * @returns {string} String representando o número humanizado em português do Brasil.
+ * @param {number} input Número a ser abreviado.
+ * @param {number} [decimals=0] Número máximo de casas decimais, sem completar com zeros.
+ * @returns {string} Valor arredondado com vírgula decimal, seguido de um espaço e da escala.
+ *
+ * @example
+ * humanizaNumeros(1234567); // '1 Milhão'
+ * humanizaNumeros(1234567, 1); // '1,2 Milhão'
  */
 function humanizaNumeros(input: number, decimals = 0): string {
   const indexEscala = Math.ceil(input.toString().length / 3) - 1;

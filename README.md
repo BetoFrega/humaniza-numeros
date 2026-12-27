@@ -5,7 +5,7 @@
 [![npm](https://img.shields.io/npm/dt/humaniza-numeros.svg)](https://www.npmjs.com/package/humaniza-numeros)
 [![GitHub license](https://img.shields.io/github/license/BetoFrega/humaniza-numeros.svg)](LICENSE)
 
-> Transforma números muito grandes em versões mais legíveis por humanos, de acordo com a escala utilizada no Brasil: `1234567` → `1,2 Milhão`
+> Abrevia números de acordo com a escala usada no Brasil. Por exemplo, `humanizaNumeros(1234567, 1)` retorna `'1,2 Milhão'`.
 
 ## Instalação
 
@@ -20,8 +20,14 @@ $ npm i humaniza-numeros
 ```javascript
 import humanizaNumeros from 'humaniza-numeros';
 
+humanizaNumeros(1560);
+// => '2 Mil'
+
 humanizaNumeros(1560, 1);
 // => '1,6 Mil'
+
+humanizaNumeros(1500, 3);
+// => '1,5 Mil'
 
 humanizaNumeros(2111111111111, 3);
 // => '2,111 Trilhões'
@@ -42,19 +48,23 @@ humanizaNumeros(1560, 1);
 
 ### humanizaNumeros(input, decimals = 0)
 
-Arredonda o valor `input` com base no [`Math.round`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/round), utilizando o número de casas `decimais` fornecido e anexando o valor de escala apropriado (Milhão, Bilhão, etc.)
+A função escolhe a escala (Mil, Milhão, Bilhão etc.) antes de arredondar o valor nessa escala com [`Math.round`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/round).
 
 #### input
 
 Tipo: `number`
 
-Número a ser humanizado
+Número a ser abreviado.
 
 #### decimals
 
 Tipo: `number`
 
-Número de casas decimais
+Número máximo de casas decimais. Se omitido, o valor é arredondado para o inteiro mais próximo na escala escolhida. A função não acrescenta zeros à direita.
+
+#### Retorno
+
+Uma `string` com o valor arredondado e a escala, separados por um espaço. A vírgula separa a parte decimal. Para inteiros de 0 a 999, a escala fica vazia e o espaço final é mantido (`humanizaNumeros(42)` retorna `'42 '`).
 
 ## Desenvolvimento
 
